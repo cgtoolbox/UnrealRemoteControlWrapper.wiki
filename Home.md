@@ -111,5 +111,12 @@ print("Relative Location (SM_Lamp_Ceiling) value: ", preset_property.eval())
 
 # Set a property value:
 preset_property.set(Z=10.0)
+
+# Get a function
+preset_function = preset.get_function("My Lib Func (BPF_testFuncLib_C)")
+print("Preset function: ", preset_function)
+# >>> Preset function:  _URemotePresetFunction: My Lib Func (BPF_testFuncLib_C) (preset: RCP_TestPreset)
+preset_function.run()
+# ---> In unreal "Hello from lib !"
 ```
 
