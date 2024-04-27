@@ -8,6 +8,12 @@ The second one, upyre (Unreal PYthon Remote Execution) is a wrapper / helper aro
 
 ![pyrem](https://github.com/cgtoolbox/UnrealRemoteControlWrapper/assets/6709327/f70d29fe-2904-49b8-a57d-1a532ec9bf72)
 
+## Install
+
+It's available on pip:
+
+
+
 ## Requirements
 
 Python 3.9+, with requests and Jinja2, Unreal 5+.
