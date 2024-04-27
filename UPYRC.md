@@ -97,27 +97,29 @@ You can get a preset form a valid connection, by name:
 
 ```python
 # Get an preset object, by name.
-preset_name = "RCP_TestPresetA"
+preset_name = "RCP_PresetA"
 preset = conn.get_preset(preset_name)
 print("Preset: ", preset)
-# >>> Preset:  UObject: /Game/RCP_TestPreset.RCP_TestPreset, of Class RemotePreset
+# >>> Preset:  UObject: /Game/RCP_PresetA.RCP_PresetA, of Class RemotePreset
 ```
+
+![presetprops](https://github.com/cgtoolbox/UnrealRemoteControlWrapper/assets/6709327/cc046a4a-c13f-42eb-840f-68d5fbdb46e2)
 
 From that object, you can get the groups, properties, actor infos, or functions exposed. You can get / set properties, and run functions.
 
 ```python
 # Get a preset exposed property:
-preset_property = preset.get_property("Relative Location (SM_Lamp_Ceiling)")
-print("Relative Location (SM_Lamp_Ceiling) value: ", preset_property.eval())
-# >>> Relative Location (SM_Lamp_Ceiling) value: {'X': 330, 'Y': 10, 'Z': 0}
+preset_property = preset.get_property("Relative Location")
+print("Relative Location value: ", preset_property.eval())
+# >>> Relative Location value: (X=-790.000000,Y=140.000000,Z=110.000000)
 
 # Set a property value:
 preset_property.set(Z=10.0)
 
 # Get a function
-preset_function = preset.get_function("My Lib Func (BPF_testFuncLib_C)")
+preset_function = preset.get_function("Function from Preset")
 print("Preset function: ", preset_function)
-# >>> Preset function:  _URemotePresetFunction: My Lib Func (BPF_testFuncLib_C) (preset: RCP_TestPreset)
+# >>> Preset function:  _URemotePresetFunction: Function from Preset (BPL_TestFuncLibrary_C) (preset: RCP_PresetA)
 preset_function.run()
-# ---> In unreal "Hello from lib !"
+# ---> In unreal "Hello from preset !"
 ```
