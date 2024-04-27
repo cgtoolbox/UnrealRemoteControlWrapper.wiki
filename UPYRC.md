@@ -18,7 +18,7 @@ upyrc.DEFAULT_PORT = 30010
 
 Base URConnection object, to prepare an object to send requests to Unreal from.
 ```python
-from upyrc import URConnection
+from upyrc.upyrc import URConnection
 connection = URConnection()
 ```
 You can check if the connection is valid using ping():
