@@ -50,13 +50,6 @@ print("Blueprint actor: ", utility_actor_bp)
 # >>> UObject: /Game/Levels/L_upyrc.L_upyrc:PersistentLevel.BPU_TestActorUtility_C_1, of Class /Game/Blueprints/BPU_TestActorUtility.BPU_TestActorUtility_C
 ```
 
-You can get remote preset from a connection, by name:
-
-```python
-preset_name = "RCP_TestPreset"
-preset = conn.get_preset(preset_name)
-```
-
 You can get assets from the database, according to various filter, using the query() method:
 ```python
 def query(self, query: str="", package_names: List[str]=[], class_names: List[str]=[], package_paths: List[str]=[], recursive_classe_exlusion_set: List[str]=[], recursive_path: bool=False, recursive_classes: bool=False):
@@ -98,11 +91,13 @@ print("Function result: ", function_result)
 
 This is the object representing a link to the remote preset in the Unreal session. More infos on presets [here](https://docs.unrealengine.com/4.27/en-US/ProductionPipelines/ScriptingAndAutomation/WebControl/RemoteControlPresetsAndWebApplication/GettingStartedWithRemoteControlPresets/).
 
+![preset](https://github.com/cgtoolbox/UnrealRemoteControlWrapper/assets/6709327/60fc1b87-43ee-46be-aa1f-e75ada1f631f)
+
 You can get a preset form a valid connection, by name:
 
 ```python
 # Get an preset object, by name.
-preset_name = "RCP_TestPreset"
+preset_name = "RCP_TestPresetA"
 preset = conn.get_preset(preset_name)
 print("Preset: ", preset)
 # >>> Preset:  UObject: /Game/RCP_TestPreset.RCP_TestPreset, of Class RemotePreset
