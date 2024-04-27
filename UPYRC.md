@@ -17,26 +17,34 @@ upyrc.DEFAULT_PORT = 30010
 ## URConnection
 
 Base URConnection object, to prepare an object to send requests to Unreal from.
-This is also the class needed to instanciate _URemoteObject.
+This is also the class needed to instanciate _URemoteObject. For instance, for that blue cube in the test data.
+
+To get the remote control path, just right click on the object in the outliner:
+![remcontrol_path](https://github.com/cgtoolbox/UnrealRemoteControlWrapper/assets/6709327/5ce8c5cc-a457-4dac-a49b-f97bc52b3f98)
+
+![BlueCube](https://github.com/cgtoolbox/UnrealRemoteControlWrapper/assets/6709327/aa256e31-3e03-4328-b864-ecb3ada67275)
 
 ```python
 connection = URConnection()
-obj_path = "/Game/Maps/TestMap.TestMap:PersistentLevel.StaticMeshActor_2"
-remote_obj = connection.get_uobject(obj_path)
+blue_cube_path= "/Game/Levels/L_upyrc.L_upyrc:PersistentLevel.StaticMeshActor_2"
+blue_cube= connection.get_uobject(blue_cube_path)
 ```
+
 
 You can check if the connection is valid using ping():
 ```python
 print("Ping: ", connection.ping())
 # >>> Ping: 0:00:00.015211
 ```
+Utility actor blueprint can be loaded as well:
 
-Blueprint an be loaded as well:
+![utility_act](https://github.com/cgtoolbox/UnrealRemoteControlWrapper/assets/6709327/f2acb9bd-7240-45aa-bb51-e894df29e855)
+
 ```python
-blueprint_path = "/Game/Maps/TestMap.TestMap:PersistentLevel.BUA_TestBlueprint_C_1"
-blueprint = connection.get_uobject(blueprint_path)
-print("Blueprint: ", blueprint)
-# >>> UObject: /Game/Maps/TestMap.TestMap:PersistentLevel.BUA_TestBlueprint_C_1, of Class /Game/Blueprints/BUA_TestBlueprint.BUA_TestBlueprint_C
+utility_actor_bp_path= "/Game/Levels/L_upyrc.L_upyrc:PersistentLevel.BPU_TestActorUtility_C_1"
+utility_actor_bp= connection.get_uobject(utility_actor_bp_path)
+print("Blueprint actor: ", utility_actor_bp)
+# >>> UObject: /Game/Levels/L_upyrc.L_upyrc:PersistentLevel.BPU_TestActorUtility_C_1, of Class /Game/Blueprints/BPU_TestActorUtility.BPU_TestActorUtility_C
 ```
 
 You can get remote preset from a connection, by name:
