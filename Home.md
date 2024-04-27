@@ -1,4 +1,4 @@
-This module is a wrapper around the two ways of executing commands remotely in Unreal.
+This module is a wrapper around the two ways of executing commands remotely in Unreal, using python.
 
 The first one upyrc (Unreal PYthon Remote Control) is a wrapper around the [Remote Control API HTTP](https://docs.unrealengine.com/4.27/en-US/ProductionPipelines/ScriptingAndAutomation/WebControl/) plugin.
 
