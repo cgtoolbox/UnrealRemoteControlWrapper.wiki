@@ -12,6 +12,7 @@ The second one, upyre (Unreal PYthon Remote Execution) is a wrapper / helper aro
 
 It's available on pip:
 
+`pip install upyrc`
 
 
 ## Requirements
