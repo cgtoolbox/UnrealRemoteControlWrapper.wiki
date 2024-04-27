@@ -17,24 +17,27 @@ upyrc.DEFAULT_PORT = 30010
 ## URConnection
 
 Base URConnection object, to prepare an object to send requests to Unreal from.
+```python
+from upyrc import URConnection
+connection = URConnection()
+```
+You can check if the connection is valid using ping():
+```python
+print("Ping: ", connection.ping())
+# >>> Ping: 0:00:00.015211
+```
+
 This is also the class needed to instanciate _URemoteObject. For instance, for that blue cube in the test data.
+
+![BlueCube](https://github.com/cgtoolbox/UnrealRemoteControlWrapper/assets/6709327/aa256e31-3e03-4328-b864-ecb3ada67275)
 
 To get the remote control path, just right click on the object in the outliner:
 ![remcontrol_path](https://github.com/cgtoolbox/UnrealRemoteControlWrapper/assets/6709327/5ce8c5cc-a457-4dac-a49b-f97bc52b3f98)
-
-![BlueCube](https://github.com/cgtoolbox/UnrealRemoteControlWrapper/assets/6709327/aa256e31-3e03-4328-b864-ecb3ada67275)
 
 ```python
 connection = URConnection()
 blue_cube_path= "/Game/Levels/L_upyrc.L_upyrc:PersistentLevel.StaticMeshActor_2"
 blue_cube= connection.get_uobject(blue_cube_path)
-```
-
-
-You can check if the connection is valid using ping():
-```python
-print("Ping: ", connection.ping())
-# >>> Ping: 0:00:00.015211
 ```
 Utility actor blueprint can be loaded as well:
 
