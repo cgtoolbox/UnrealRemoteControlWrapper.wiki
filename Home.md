@@ -24,6 +24,6 @@ Python 3.9+, with requests and Jinja2, Unreal 5+.
 
 ## Test data
 
-A Unreal project containing test data is available here: [UnrealRemoteControlTestData](https://github.com/cgtoolbox/UnrealRemoteControlTestData)
-You can use the test script files in here: [UnrealRemoteControlWrapper/tests](https://github.com/cgtoolbox/UnrealRemoteControlWrapper/tree/main/tests) with that project loaded.
+A Unreal project containing test data is available here: :link:[UnrealRemoteControlTestData](https://github.com/cgtoolbox/UnrealRemoteControlTestData)
+You can use the test script files in here: :link:[UnrealRemoteControlWrapper/tests](https://github.com/cgtoolbox/UnrealRemoteControlWrapper/tree/main/tests) with that project loaded.
 The project is saved with Unreal 5.3.
