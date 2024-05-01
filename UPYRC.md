@@ -14,6 +14,7 @@ More infos: [here](https://docs.unrealengine.com/4.27/en-US/ProductionPipelines/
 
 By default, the script uses this port or hostname, it can be changed if needed to match the setting in Unreal.
 ```python
+from upyrc import upyrc
 upyrc.DEFAULT_HOST = "127.0.0.1"
 upyrc.DEFAULT_PORT = 30010
 ```
