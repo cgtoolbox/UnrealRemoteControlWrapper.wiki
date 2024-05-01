@@ -40,6 +40,7 @@ blue_cube_path= "/Game/Levels/L_upyrc.L_upyrc:PersistentLevel.StaticMeshActor_2"
 blue_cube= connection.get_uobject(blue_cube_path)
 ```
 Utility actor blueprint can be loaded as well:
+
 :warning: Only actor utility blueprint are supported, editor utility blueprint is not.
 
 ![utility_act](https://github.com/cgtoolbox/UnrealRemoteControlWrapper/assets/6709327/f2acb9bd-7240-45aa-bb51-e894df29e855)
