@@ -1,5 +1,7 @@
 **U**nreal **PY**thon **R**emote **C**ontrol
 
+This module is a wrapper around the [Remote Control API HTTP](https://docs.unrealengine.com/4.27/en-US/ProductionPipelines/ScriptingAndAutomation/WebControl/) plugin, with support of actor access, as well as remote presets.
+
 ## Config
 
 The script needs to have the remote API plugin installed on your Unreal project, as well as the server started, you can do that on the cmd:
