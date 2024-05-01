@@ -47,7 +47,7 @@ blue_cube= connection.get_uobject(blue_cube_path)
 Utility actor blueprint can be loaded as well:
 
 ```markdown
-warning: Only actor utility blueprints are supported, editor utility blueprints are not.
+warning: Only actor utility blueprints are supported, editor utility blueprints are not, for editor utility blueprints, check [upyre](https://github.com/cgtoolbox/UnrealRemoteControlWrapper/wiki/UPYRE).
 ```
 
 ![utility_act](https://github.com/cgtoolbox/UnrealRemoteControlWrapper/assets/6709327/f2acb9bd-7240-45aa-bb51-e894df29e855)
