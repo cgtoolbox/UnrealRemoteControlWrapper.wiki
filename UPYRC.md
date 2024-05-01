@@ -56,9 +56,6 @@ print("Blueprint actor: ", utility_actor_bp)
 
 ## Query
 
-***
-
-
 You can get assets from the database, according to various filter, using the query() method:
 ```python
 def query(self, query: str="", package_names: List[str]=[], class_names: List[str]=[], package_paths: List[str]=[], recursive_classe_exlusion_set: List[str]=[], recursive_path: bool=False, recursive_classes: bool=False):
