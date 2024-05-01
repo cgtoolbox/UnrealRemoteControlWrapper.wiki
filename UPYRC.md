@@ -54,6 +54,11 @@ print("Blueprint actor: ", utility_actor_bp)
 # >>> UObject: /Game/Levels/L_upyrc.L_upyrc:PersistentLevel.BPU_TestActorUtility_C_1, of Class /Game/Blueprints/BPU_TestActorUtility.BPU_TestActorUtility_C
 ```
 
+## Query
+
+***
+
+
 You can get assets from the database, according to various filter, using the query() method:
 ```python
 def query(self, query: str="", package_names: List[str]=[], class_names: List[str]=[], package_paths: List[str]=[], recursive_classe_exlusion_set: List[str]=[], recursive_path: bool=False, recursive_classes: bool=False):
