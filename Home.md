@@ -1,10 +1,10 @@
 This module is a wrapper around the two ways of executing commands remotely in Unreal, using python.
 
-The first one upyrc (Unreal PYthon Remote Control) is a wrapper around the [Remote Control API HTTP](https://docs.unrealengine.com/4.27/en-US/ProductionPipelines/ScriptingAndAutomation/WebControl/) plugin.
+The first one [upyrc](https://github.com/cgtoolbox/UnrealRemoteControlWrapper/wiki/UPYRC) (Unreal PYthon Remote Control) is a wrapper around the [Remote Control API HTTP](https://docs.unrealengine.com/4.27/en-US/ProductionPipelines/ScriptingAndAutomation/WebControl/) plugin.
 
 ![remplug](https://github.com/cgtoolbox/UnrealRemoteControlWrapper/assets/6709327/9d7d1c68-5061-4dad-a724-f3689700b5fa)
 
-The second one, upyre (Unreal PYthon Remote Execution) is a wrapper / helper around the python "remote execution" feature, which allows you to execute python code in Unreal, from another python process, using network sockets. For instance, from another DCC which supports python ( Houdini, Maya, ... )
+The second one, [upyre](https://github.com/cgtoolbox/UnrealRemoteControlWrapper/wiki/UPYRE) (Unreal PYthon Remote Execution) is a wrapper / helper around the python "remote execution" feature, which allows you to execute python code in Unreal, from another python process, using network sockets. For instance, from another DCC which supports python ( Houdini, Maya, ... )
 
 ![pyrem](https://github.com/cgtoolbox/UnrealRemoteControlWrapper/assets/6709327/f70d29fe-2904-49b8-a57d-1a532ec9bf72)
 
