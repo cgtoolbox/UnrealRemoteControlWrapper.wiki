@@ -136,8 +136,8 @@ To write and read data from the connection object, use:
 
 ```python
 with upyre.PythonRemoteConnection(config, open_json_output_pipe=True) as conn:
-    conn.write("data_entry", 123)
-    data = conn.read("data_entry") # will return 123
+    conn.write("data_entry", 555)
+    data = conn.read("data_entry") # will return 555
 
     conn.flush() # Will flush the entier json file, the data won't be available anymore. Automatically done at the connection closure.
 ```
@@ -145,14 +145,20 @@ with upyre.PythonRemoteConnection(config, open_json_output_pipe=True) as conn:
 In the executed command, for instance, in a python file you want to execute on Unreal's side, you can use the json pipeline as such:
 
 ```python
-#my_script_.py
+# my_script_.py
 
 from upyre_json_pipe import json_pipe
-json_pipe.write("TestData", 123)
-
 #  => The import upyre_json_pipe  will fail is the json pipe wasn't opened !
 
-#remote_session.py
+# Write data to the json file.
+json_pipe.write("test_data", 123)
+
+# Data written at the connection level can be read as well.
+data = json_pipe.read("data_entry") # will return 555
+
+# ---------------------------------------------------------
+
+# remote_session.py
 
 import upyre
 
@@ -160,10 +166,10 @@ with upyre.PythonRemoteConnection(config, open_json_output_pipe=True) as conn:
     result = conn.execute_python_command(f"my_script_.py", exec_type=upyre.ExecTypes.EXECUTE_FILE)
     
     # The data can be fetched in the PythonCommandResult object:
-    result.read("TestData") # => returns 123
+    result.read("test_data") # => returns 123
 
     # Or in the Connection object directly:
-    conn.read("TestData") # => returns 123
+    conn.read("test_data") # => returns 123
 
 ```
 
