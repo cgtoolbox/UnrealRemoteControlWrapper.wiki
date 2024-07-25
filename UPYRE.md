@@ -112,5 +112,62 @@ More info on this method:
 
 ## JSON pipe data exchange
 
+In order to be able to write and read data between processes ( Python Unreal and Remove Python process ), a json pipe is available.
+At the connection creation, a temporary json file is created, and data can be write in it by the connection itself, and the remote script executed on Unreal side as well.
+
+See this graph to see more details:
+
 ![image](https://github.com/user-attachments/assets/5233a70c-ddd2-4407-a462-fd57b7acf557)
 
+To open the json pipe, just use the keyword argument:
+```python
+with upyre.PythonRemoteConnection(config, open_json_output_pipe=True) as conn:
+    ...
+```
+
+You can also open the pipe manually as such:
+
+```python
+with upyre.PythonRemoteConnection(config) as conn:
+    conn.init_json_pipe()
+```
+
+To write and read data from the connection object, use:
+
+```python
+with upyre.PythonRemoteConnection(config, open_json_output_pipe=True) as conn:
+    conn.write("data_entry", 123)
+    data = conn.read("data_entry") # will return 123
+
+    conn.flush() # Will flush the entier json file, the data won't be available anymore. Automatically done at the connection closure.
+```
+
+In the executed command, for instance, in a python file you want to execute on Unreal's side, you can use the json pipeline as such:
+
+```python
+#my_script_.py
+
+from upyre_json_pipe import json_pipe
+json_pipe.write("TestData", 123)
+
+#  => The import upyre_json_pipe  will fail is the json pipe wasn't opened !
+
+#remote_session.py
+
+import upyre
+
+with upyre.PythonRemoteConnection(config, open_json_output_pipe=True) as conn:
+    result = conn.execute_python_command(f"my_script_.py", exec_type=upyre.ExecTypes.EXECUTE_FILE)
+    
+    # The data can be fetched in the PythonCommandResult object:
+    result.read("TestData") # => returns 123
+
+    # Or in the Connection object directly:
+    conn.read("TestData") # => returns 123
+
+```
+
+:warning: At the moment, the json file is shared by all commands executed from the same connection object.
+
+
+***
