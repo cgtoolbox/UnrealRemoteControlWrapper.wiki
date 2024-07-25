@@ -110,4 +110,7 @@ More info on this method:
         '''
 ```
 
+## JSON pipe data exchange
+
+![image](https://github.com/user-attachments/assets/5233a70c-ddd2-4407-a462-fd57b7acf557)
 
