@@ -115,6 +115,8 @@ More info on this method:
 In order to be able to write and read data between processes ( Python Unreal and Remove Python process ), a json pipe is available.
 At the connection creation, a temporary json file is created, and data can be write in it by the connection itself, and the remote script executed on Unreal side as well.
 
+:warning: At the moment, the json file is shared by all commands executed from the same connection object. This behavior will change in the futur, to have data per command only, and one shared at the connection level.
+
 See this graph to see more details:
 
 ![image](https://github.com/user-attachments/assets/5233a70c-ddd2-4407-a462-fd57b7acf557)
@@ -172,8 +174,6 @@ with upyre.PythonRemoteConnection(config, open_json_output_pipe=True) as conn:
     conn.read("test_data") # => returns 123
 
 ```
-
-:warning: At the moment, the json file is shared by all commands executed from the same connection object. This behavior will change in the futur, to have data per command only, and one shared at the connection level.
 
 
 ***
