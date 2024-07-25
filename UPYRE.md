@@ -167,7 +167,7 @@ with upyre.PythonRemoteConnection(config, open_json_output_pipe=True) as conn:
 
 ```
 
-:warning: At the moment, the json file is shared by all commands executed from the same connection object.
+:warning: At the moment, the json file is shared by all commands executed from the same connection object. This behavior will change in the futur, to have data per command only, and one shared at the connection level.
 
 
 ***
