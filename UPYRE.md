@@ -110,6 +110,24 @@ More info on this method:
         '''
 ```
 
+## Standard print data exchange
+
+In the remote script (Unreal side) you can print out data starting with an identifier (XXX=) and fetch it back in the
+PythonCommandResult object:
+
+```python
+# In the python command you execute Unreal side (my_command.py):
+print("mydata=bar")
+
+# In the remote python process (not Unreal).
+with upyre.PythonRemoteConnection(config, open_json_output_pipe=True) as conn:
+    cmd_result = conn.execute_python_command("my_command.py")
+    cmd_result.get_first_output_with_identifier("mydata") # -> returns "bar"
+
+```
+This is a one way only data exchange, and only string data is supported atm.
+(But a json string can be sent that way)
+
 ## JSON pipe data exchange
 
 In order to be able to write and read data between processes ( Python Unreal and Remove Python process ), a json pipe is available.
