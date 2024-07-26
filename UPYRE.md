@@ -130,7 +130,7 @@ This is a one way only data exchange, and only string data is supported atm.
 
 ## JSON pipe data exchange
 
-In order to be able to write and read data between processes ( Python Unreal and Remove Python process ), a json pipe is available.
+In order to be able to write and read data between processes ( Python Unreal and Remote Python process ), a json pipe is available.
 At the connection creation, a temporary json file is created, and data can be write in it by the connection itself, and the remote script executed on Unreal side as well.
 
 :warning: At the moment, the json file is shared by all commands executed from the same connection object. This behavior will change in the futur, to have data per command only, and one shared at the connection level.
